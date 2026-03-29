@@ -1,0 +1,135 @@
+/* ============================================================
+   RESPONSIVE ADDITIONS — paste these at the END of your App.css
+   (or index.css). Do not remove any existing styles.
+   ============================================================ */
+
+/* ── Mobile: hide sidebar, show bottom nav ──────────────────────────────── */
+@media (max-width: 639px) {
+  /* Sidebar collapses */
+  .workspace-sidebar {
+    display: none !important;
+  }
+
+  /* Board header wraps on small screens */
+  .board-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* Lists scroll horizontally; each list is a bit narrower */
+  .kanban-scroll {
+    padding: 0.75rem !important;
+    padding-bottom: 5rem !important;
+  }
+
+  /* Card modal is full screen on mobile */
+  .card-modal-wrapper {
+    padding-top: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    align-items: flex-end !important;
+  }
+
+  .card-modal-inner {
+    border-bottom-left-radius:  0 !important;
+    border-bottom-right-radius: 0 !important;
+    max-height: 92vh !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Card modal sidebar stacks below main content */
+  .card-modal-layout {
+    flex-direction: column !important;
+  }
+
+  .card-modal-sidebar {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+  }
+
+  .card-modal-sidebar > * {
+    flex: 1 1 calc(50% - 0.25rem) !important;
+  }
+
+  /* Boards home grid: 1 column */
+  .boards-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Background picker: narrower */
+  .bg-picker-panel {
+    width: calc(100vw - 2rem) !important;
+    right: -0.5rem !important;
+  }
+}
+
+/* ── Tablet (640px – 1023px) ─────────────────────────────────────────────── */
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* Sidebar shows as narrow icon-only rail */
+  .workspace-sidebar {
+    width: 64px !important;
+    overflow: hidden !important;
+  }
+
+  .workspace-sidebar .sidebar-label {
+    display: none !important;
+  }
+
+  /* Boards home grid: 2 columns */
+  .boards-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Card modal sidebar stacks on smaller tablets */
+  .card-modal-layout {
+    gap: 1rem !important;
+  }
+
+  .card-modal-sidebar {
+    width: 9rem !important;
+  }
+}
+
+/* ── Desktop (1024px+) ───────────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .boards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important;
+  }
+}
+
+/* ── Utility: smooth scroll for kanban board ────────────────────────────── */
+.kanban-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Utility: prevent text overflow in narrow lists ─────────────────────── */
+.kanban-card-title {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* ── Card cover on card face ────────────────────────────────────────────── */
+.card-cover {
+  border-top-left-radius:  0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+
+/* ── Attachment drop zone hover ─────────────────────────────────────────── */
+.attach-dropzone:hover {
+  border-color: hsl(var(--primary));
+  background-color: hsl(var(--muted) / 0.3);
+}
+
+/* ── Activity timeline line ──────────────────────────────────────────────── */
+.activity-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: hsl(var(--border));
+}
